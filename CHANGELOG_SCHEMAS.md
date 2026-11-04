@@ -65,17 +65,13 @@ OCA/l10n-brazil CI and every emitter of the live layout that upgraded.
 ## bpe (v1_0)
 
 - binding_dir: `bpe/bindings/v1_0`
-- version: `PL_BPe_100b_NT2026.002_RTC_1.01`
+- version: `PL_BPe_100b_NT2026.004_RTC_1.00`
 - package:
-  `Pacote de Liberação BPe 1.00b - NT 2026.002 RTC 1.01 (zip PL_BPe_100b_NT2026.002 RTC_1.01)`
-- nota_tecnica: `NT 2026.002 RTC v1.01 (alinhamento do DFeTiposBasicos)`
-- published_at: `2026-06-29 (zip build date)`
-- production_live_from: `2026-08-31`
-- additive: `false`
-- notes:
-  `NT 2026.002 RTC v1.01: layout and rules in production since 31/08/2026; Rej. 310 (IBS/CBS mandatory for CRT 3) has no production date yet. Drops pISEspec of the v1.00 package, which never reached production.`
+  `Pacote de Liberação BPe 1.00b - NT 2026.004 RTC 1.00 (zip PL_BPe_100b_NT2026.004 RTC_1.00)`
+- nota_tecnica: `NT 2026.004 RTC v1.00`
+- published_at: `2026-10-05`
 - source_url:
-  `https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=2&nomeArquivo=PL_BPe_100b_NT2026.002%20RTC_1.01.zip`
+  `https://www.cte.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=Sg8mFlS0NF4=`
 
 ## cte (v4_0)
 

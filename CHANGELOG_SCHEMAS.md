@@ -37,16 +37,12 @@ OCA/l10n-brazil CI and every emitter of the live layout that upgraded.
 ## nfe (v4_0)
 
 - binding_dir: `nfe/bindings/v4_0`
-- version: `PL_010f`
-- package: `Pacote de Liberação 010f (zip PL_010f_v1.04)`
-- nota_tecnica: `NT 2025.002 v1.50, NT 2026.007 v1.00`
-- published_at: `2026-08-31`
-- production_live_from: `2026-11-16`
-- additive: `false`
-- notes:
-  `NT 2026.007 v1.00 and NT 2025.002 v1.50 kept 16/11/2026 in the SVRS notice of 12/11/2026. Drops gMonoDif, pDifIBS/pDifCBS, qBCMonoRet, vIBSMonoDif/vCBSMonoDif, adRemIBSRet and adRemCBSRet of the previous package.`
+- version: `PL_010g_v1.03`
+- package: `Pacote de Liberação 010g v1.03 (zip PL_010g_v1.03)`
+- nota_tecnica: `NT 2026.006 v1.00, NT 2026.008 v1.00`
+- published_at: `2026-10-26`
 - source_url:
-  `https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=8ITFuBLltXs=`
+  `https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=EQhOQMgipXY=`
 
 ## nfe_dist_dfe (v1_0)
 

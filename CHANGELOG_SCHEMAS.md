@@ -150,3 +150,18 @@ OCA/l10n-brazil CI and every emitter of the live layout that upgraded.
   `NT SE/CGNFS-e 009 release 1 (leiaute 1.04.01): moves finNFSe to the infDPS root and reorders cServ, so XML of the 2026-02-09 package is not valid anymore. Accepted by the national production environment (emitters authorize with it as of 2026-12-01); the ADN cronograma lists releases 1-3 in production on 2026-12-07. The release 2 package of 2026-11-24 (indDest and dest at the infDPS root) stays out of master until that date (branch nfse-nt009-r2).`
 - source_url:
   `https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/esquemas_prod_restrita_20261020.zip`
+
+## dce (v1_0)
+
+- binding_dir: `dce/bindings/v1_0`
+- version: `PL_DCe_v1.00a_NT2024.001v1.00`
+- package: `Schemas NT 2024.001 (zip PL_DCe_v1.00a_NT2024.001v1.00)`
+- nota_tecnica: `NT 2024.001 v1.00`
+- published_at: `2024-10-08`
+- production_live_from:
+  `2024-10-08 (package publication; the document has been in production since, the switch date is not on the DCE portal listing)`
+- additive: `true`
+- notes:
+  `New document: nfelib had no DC-e binding before, so no previous layout can break. The zip has three folders (dce, evento and consulta), each with its own copy of the shared schemas; they are merged into a single folder. The tiposGeralDCe and xmldsig-core-schema copies are identical; consulta/dceTiposBasico is an older copy that no other file includes and is left out (the dce one is kept).`
+- source_url:
+  `https://dfe-portal.svrs.rs.gov.br/DCE/DownloadArquivoEstatico/?sistema=DCE&tipoArquivo=2&nomeArquivo=PL_DCe_v1.00a_NT2024.001v1.00.zip`

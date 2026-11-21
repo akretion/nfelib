@@ -165,3 +165,17 @@ OCA/l10n-brazil CI and every emitter of the live layout that upgraded.
   `New document: nfelib had no DC-e binding before, so no previous layout can break. The zip has three folders (dce, evento and consulta), each with its own copy of the shared schemas; they are merged into a single folder. The tiposGeralDCe and xmldsig-core-schema copies are identical; consulta/dceTiposBasico is an older copy that no other file includes and is left out (the dce one is kept).`
 - source_url:
   `https://dfe-portal.svrs.rs.gov.br/DCE/DownloadArquivoEstatico/?sistema=DCE&tipoArquivo=2&nomeArquivo=PL_DCe_v1.00a_NT2024.001v1.00.zip`
+
+## nfgas (v1_0)
+
+- binding_dir: `nfgas/bindings/v1_0`
+- version: `PL_NFGas_NT2026.004_RTC_1.02`
+- package: `Nota Técnica 2026.004 RTC v1.02 (zip PL_NFGas_NT2026.004 RTC_1.02)`
+- nota_tecnica: `NT 2026.004 RTC v1.02 (MOC NFGas 1.00g, leiaute 1.00)`
+- published_at: `2026-12-02`
+- production_live_from: `2026-12-14`
+- additive: `true`
+- notes:
+  `NT 2026.004 RTC: homologation since 26/10/2026, production moved from 16/11/2026 to 14/12/2026 (SVRS notice of 12/11/2026). The 1.02 package of 02/12/2026 is the one in force on that date: it adds TRegimeIBSCBS and TTribSN (gTribSN, Simples Nacional) to DFeTiposBasicos and tightens the e-mail pattern of nfgasTiposBasico; of the 20 files, 18 are unchanged since 1.01. New document: nfelib had no NFGas binding before, so nothing of a previous layout is dropped.`
+- source_url:
+  `https://dfe-portal.svrs.rs.gov.br/NFGAS/DownloadArquivoEstatico/?sistema=NFGAS&tipoArquivo=2&nomeArquivo=PL_NFGas_NT2026.004%20RTC_1.02.zip`

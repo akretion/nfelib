@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TResultLote_GNRE xmlns="http://www.gnre.pe.gov.br">
+	<ambiente>2</ambiente>
+	<numeroRecibo>26260000012345</numeroRecibo>
+	<situacaoProcess>
+		<codigo>402</codigo>
+		<descricao>Lote processado com sucesso</descricao>
+	</situacaoProcess>
+	<resultado>
+		<guia versao="2.00">
+			<situacaoGuia>0</situacaoGuia>
+			<ufFavorecida>SP</ufFavorecida>
+			<tipoGnre>0</tipoGnre>
+			<contribuinteEmitente>
+				<identificacao>
+					<CNPJ>99001100220051</CNPJ>
+					<IE>633606400022</IE>
+				</identificacao>
+				<razaoSocial>Empresa Emitente de Testes LTDA</razaoSocial>
+			</contribuinteEmitente>
+			<itensGNRE>
+				<item>
+					<receita>100099</receita>
+					<documentoOrigem tipo="10">35260799001100220051550010000010001000010008</documentoOrigem>
+					<referencia>
+						<periodo>0</periodo>
+						<mes>07</mes>
+						<ano>2026</ano>
+					</referencia>
+					<dataVencimento>2026-08-10</dataVencimento>
+					<valor tipo="11">150.00</valor>
+					<valor tipo="12">20.00</valor>
+					<convenio>CONV 001/26</convenio>
+				</item>
+			</itensGNRE>
+			<valorGNRE>170.00</valorGNRE>
+			<dataLimitePagamento>2026-08-10</dataLimitePagamento>
+			<nossoNumero>0000000000000001</nossoNumero>
+			<linhaDigitavel>858600000014700000000000000000000000000000000017</linhaDigitavel>
+			<codigoBarras>85860000001700000000000000000000000000000001</codigoBarras>
+			<qrcodePayload>00020101021226900014br.gov.bcb.pix2568qrcode.exemplo.invalid/v2/cobv/000000000000000000000000000000005204000053039865406170.005802BR5925EMPRESA EMITENTE DE TESTE6009SAO PAULO62070503***6304ABCD</qrcodePayload>
+		</guia>
+		<pdfGuias>JVBERi0xLjQKJSBmaWN0aXRpb3VzIEdOUkUgZ3VpZGUgZm9yIHRlc3RzCiUlRU9GCg==</pdfGuias>
+	</resultado>
+</TResultLote_GNRE>

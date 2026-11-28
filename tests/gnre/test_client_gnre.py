@@ -23,6 +23,7 @@ from nfelib.gnre.client.v2_0 import (
     GnreRateLimitError,
     GnreResponseError,
 )
+from nfelib.gnre.client.v2_0.servers import Endpoint, soap_namespaces
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = Path(__file__).resolve().parent / "fixtures"
@@ -103,13 +104,13 @@ def test_envia_lote_homologacao(client):
     )
     assert headers["Content-Type"] == (
         "application/soap+xml;charset=utf-8;"
-        'action="http://www.testegnre.pe.gov.br/webservice/GnreLoteRecepcao"'
+        'action="http://www.gnre.pe.gov.br/webservice/GnreLoteRecepcao/processar"'
     )
     assert headers["SOAPAction"] == "processar"
     payload = _check_envelope(
         envelope,
-        "http://www.gnre.pe.gov.br/wsdl/processar",
-        "http://www.testegnre.pe.gov.br/webservice/GnreLoteRecepcao",
+        "http://www.gnre.pe.gov.br/webservice/GnreLoteRecepcao",
+        "http://www.gnre.pe.gov.br/webservice/GnreLoteRecepcao",
         "2.00",
         "TLote_GNRE",
     )
@@ -145,12 +146,12 @@ def test_envia_lote_producao_raw_xml(kind):
     location, envelope, headers = _sent(post)
     assert location == "https://www.gnre.pe.gov.br/gnreWS/services/GnreLoteRecepcao"
     assert (
-        'action="http://www.gnre.pe.gov.br/webservice/GnreLoteRecepcao"'
+        'action="http://www.gnre.pe.gov.br/webservice/GnreLoteRecepcao/processar"'
         in (headers["Content-Type"])
     )
     payload = _check_envelope(
         envelope,
-        "http://www.gnre.pe.gov.br/wsdl/processar",
+        "http://www.gnre.pe.gov.br/webservice/GnreLoteRecepcao",
         "http://www.gnre.pe.gov.br/webservice/GnreLoteRecepcao",
         "2.00",
         "TLote_GNRE",
@@ -180,13 +181,13 @@ def test_consulta_lote_processado(client):
     )
     assert headers["SOAPAction"] == "consultar"
     assert (
-        'action="http://www.testegnre.pe.gov.br/webservice/GnreResultadoLote"'
+        'action="http://www.gnre.pe.gov.br/webservice/GnreResultadoLote/consultar"'
         in (headers["Content-Type"])
     )
     payload = _check_envelope(
         envelope,
-        "http://www.gnre.pe.gov.br/wsdl/consultar",
-        "http://www.testegnre.pe.gov.br/webservice/GnreResultadoLote",
+        "http://www.gnre.pe.gov.br/webservice/GnreResultadoLote",
+        "http://www.gnre.pe.gov.br/webservice/GnreResultadoLote",
         "1.00",
         "TConsLote_GNRE",
     )
@@ -250,7 +251,7 @@ def test_consulta_config_uf(client):
     location, envelope, headers = _sent(post)
     assert location == "https://www.testegnre.pe.gov.br/gnreWS/services/GnreConfigUF"
     assert (
-        'action="http://www.testegnre.pe.gov.br/webservice/GnreConfigUF"'
+        'action="http://www.gnre.pe.gov.br/webservice/GnreConfigUF/consultar"'
         in (headers["Content-Type"])
     )
     payload = _check_envelope(
@@ -401,3 +402,19 @@ def test_certificate_adapter_is_mounted():
     mount.assert_called_once_with(
         "https://www.testegnre.pe.gov.br", adapter.return_value
     )
+
+
+@pytest.mark.parametrize("endpoint", list(Endpoint))
+@pytest.mark.parametrize("ambiente", ["1", "2"])
+def test_namespaces_follow_the_official_wsdl(endpoint, ambiente):
+    """The SOAP table matches the WSDL published by the portal."""
+    wsdl = etree.parse(
+        str(ROOT / "nfelib" / "gnre" / "wsdl" / "v2_0" / f"{endpoint.value}.wsdl")
+    )
+    target = wsdl.getroot().get("targetNamespace")
+    operation = wsdl.find(".//{http://schemas.xmlsoap.org/wsdl/soap12/}operation")
+    namespaces = soap_namespaces[endpoint][ambiente]
+    assert namespaces["header_ns"] == target
+    assert namespaces["body_ns"] == target
+    assert namespaces["action"] == operation.get("soapAction")
+    assert namespaces["action"].endswith("/" + namespaces["method"])

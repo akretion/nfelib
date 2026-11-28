@@ -139,17 +139,17 @@ OCA/l10n-brazil CI and every emitter of the live layout that upgraded.
 ## nfse (v1_0)
 
 - binding_dir: `nfse/bindings/v1_0`
-- version: `NFSe-ESQUEMAS_XSD-RTC-v1.02-20261020 (leiaute 1.04.01)`
-- package: `esquemas_prod_restrita_20261020.zip`
+- version: `esquemas-xsd-producao-restrita-20261124 (leiaute 1.04.01)`
+- package: `esquemas-xsd-producao-restrita-20261124.zip`
 - nota_tecnica:
-  `NT SE/CGNFS-e 009 v1.01 (Anexo VI leiaute 1.04.01, schema 1.02): RTC IBS/CBS, finNFSe at infDPS, cServ order and Simples Nacional fields. Supersedes the 2026-02-09 package in this folder.`
-- published_at: `2026-10-20`
-- production_live_from: `2026-10-20`
+  `NT SE/CGNFS-e 009 v1.01 (Anexo VI leiaute 1.04.01): indDest and dest move from IBSCBS to the infDPS root right after toma (item 2.11), condominios group, comExt and ajuste fields. Supersedes the 2026-10-20 package in this folder.`
+- published_at: `2026-11-24`
+- production_live_from: `2026-12-07`
 - additive: `false`
 - notes:
-  `NT SE/CGNFS-e 009 release 1 (leiaute 1.04.01): moves finNFSe to the infDPS root and reorders cServ, so XML of the 2026-02-09 package is not valid anymore. Accepted by the national production environment (emitters authorize with it as of 2026-12-01); the ADN cronograma lists releases 1-3 in production on 2026-12-07. The release 2 package of 2026-11-24 (indDest and dest at the infDPS root) stays out of master until that date (branch nfse-nt009-r2).`
+  `NT SE/CGNFS-e 009 release 2 (item 2.11) moves indDest and the dest group from IBSCBS to the infDPS root right after toma and makes indDest required, so a DPS of the 2026-10-20 package is rejected with E1235; the comExt fields nDI/nRE/vServMoeda become nDUE/nDUIMP/nFatura/vFatura/nContCambio. The national production environment only accepts this package from 2026-12-07 (ADN cronograma, releases 1-3), so it stays out of master and on this draft until then.`
 - source_url:
-  `https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/esquemas_prod_restrita_20261020.zip`
+  `https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/esquemas-xsd-producao-restrita-20261124.zip`
 
 ## dce (v1_0)
 

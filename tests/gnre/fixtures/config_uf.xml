@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TConfigUf xmlns="http://www.gnre.pe.gov.br">
+	<ambiente>2</ambiente>
+	<uf>SP</uf>
+	<situacaoConsulta>
+		<codigo>450</codigo>
+		<descricao>Consulta da configuracao da UF realizada com sucesso.</descricao>
+	</situacaoConsulta>
+	<exigeUfFavorecida campo="ufFavorecida">S</exigeUfFavorecida>
+	<exigeReceita campo="receita">S</exigeReceita>
+	<receitas>
+		<receita codigo="100099" descricao="ICMS Substituicao Tributaria por Operacao">
+			<exigeContribuinteEmitente>S</exigeContribuinteEmitente>
+			<exigeDetalhamentoReceita campo="detalhamentoReceita">N</exigeDetalhamentoReceita>
+			<exigeProduto campo="produto">N</exigeProduto>
+			<exigePeriodoReferencia campo="referencia">S</exigePeriodoReferencia>
+			<valorExigido>P</valorExigido>
+			<exigeDocumentoOrigem campo="documentoOrigem">S</exigeDocumentoOrigem>
+			<tiposDocumentosOrigem campo="documentoOrigem">
+				<tipoDocumentoOrigem>
+					<codigo>10</codigo>
+					<descricao>Nota Fiscal Eletronica</descricao>
+				</tipoDocumentoOrigem>
+			</tiposDocumentosOrigem>
+			<exigeContribuinteDestinatario>N</exigeContribuinteDestinatario>
+			<exigeDataVencimento campo="dataVencimento">S</exigeDataVencimento>
+			<exigeCamposAdicionais campo="camposExtras">N</exigeCamposAdicionais>
+			<aceitaPgPix>S</aceitaPgPix>
+		</receita>
+	</receitas>
+	<versoesXml>
+		<versao>2.00</versao>
+	</versoesXml>
+	<enderecoObr>
+		<emitCpf>N</emitCpf>
+		<emitCnpj>N</emitCnpj>
+	</enderecoObr>
+</TConfigUf>

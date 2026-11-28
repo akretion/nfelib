@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TResultLote_GNRE xmlns="http://www.gnre.pe.gov.br">
+	<ambiente>2</ambiente>
+	<numeroRecibo>26260000012346</numeroRecibo>
+	<situacaoProcess>
+		<codigo>402</codigo>
+		<descricao>Lote processado com sucesso</descricao>
+	</situacaoProcess>
+	<resultado>
+		<guia versao="2.00">
+			<situacaoGuia>1</situacaoGuia>
+			<ufFavorecida>SP</ufFavorecida>
+			<tipoGnre>0</tipoGnre>
+			<contribuinteEmitente>
+				<identificacao>
+					<CNPJ>99001100220051</CNPJ>
+					<IE>633606400022</IE>
+				</identificacao>
+			</contribuinteEmitente>
+			<itensGNRE>
+				<item>
+					<receita>100099</receita>
+					<documentoOrigem tipo="10">35260799001100220051550010000010001000010008</documentoOrigem>
+					<dataVencimento>2026-08-10</dataVencimento>
+					<valor tipo="11">150.00</valor>
+					<convenio>CONV 001/26</convenio>
+				</item>
+			</itensGNRE>
+			<valorGNRE>150.00</valorGNRE>
+			<motivosRejeicao>
+				<motivo>
+					<codigo>119</codigo>
+					<descricao>O valor do campo c15_convenio esta invalido.</descricao>
+					<campo>convenio</campo>
+				</motivo>
+			</motivosRejeicao>
+		</guia>
+	</resultado>
+</TResultLote_GNRE>

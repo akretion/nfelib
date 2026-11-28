@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TRetLote_GNRE xmlns="http://www.gnre.pe.gov.br">
+	<ambiente>2</ambiente>
+	<situacaoRecepcao>
+		<codigo>100</codigo>
+		<descricao>Lote recebido com sucesso</descricao>
+	</situacaoRecepcao>
+	<recibo>
+		<numero>26260000012345</numero>
+		<dataHoraRecibo>2026-07-15 10:30:00</dataHoraRecibo>
+		<tempoEstimadoProc>30000</tempoEstimadoProc>
+	</recibo>
+</TRetLote_GNRE>

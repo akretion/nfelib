@@ -69,7 +69,7 @@ Optional features (install only what you need):
 ```bash
 pip install nfelib[sign]   # XML signing with A1 certificates
 pip install nfelib[pdf]    # PDF printing (BrazilFiscalReport)
-pip install nfelib[soap]   # SOAP transmission clients (NF-e, CT-e, MDF-e)
+pip install nfelib[soap]   # SOAP transmission clients (NF-e, CT-e, MDF-e, GNRE)
 pip install nfelib[nfse]   # REST client for the national NFS-e (ADN)
 ```
 
@@ -241,6 +241,13 @@ ret = mde.ciencia_da_operacao(chave, cnpj_cpf)
 ret = mde.confirmacao_da_operacao(chave, cnpj_cpf)
 ret = mde.desconhecimento_da_operacao(chave, cnpj_cpf)
 ret = mde.operacao_nao_realizada(chave, cnpj_cpf, justificativa)
+
+# GNRE Online (Portal GNRE): lot reception, lot result and UF configuration
+from nfelib.gnre.client.v2_0 import GnreClient
+gnre = GnreClient(ambiente="2", pkcs12_data=pkcs12_bytes, pkcs12_password="password")
+recibo = gnre.envia_lote(lote)                      # TloteGnre binding or its XML
+resultado = gnre.consulta_lote(recibo.recibo.numero, incluir_pdf_guias=True)
+config = gnre.consulta_config_uf(uf="SP")
 ```
 
 Support status (**BETA**, API may change):
@@ -250,6 +257,7 @@ Support status (**BETA**, API may change):
 | NF-e / NFC-e | yes | cancel, CC-e, inutilizacao |
 | CT-e | yes (synchronous) | not yet |
 | MDF-e | yes (synchronous) | cancel, encerramento |
+| GNRE | lot reception and result (asynchronous) | UF configuration query |
 
 The same clients power the DF-e distribution services (`NFeDistribuicaoDFe` and
 `CTeDistribuicaoDFe`, polling the documents sent to your CNPJ) and the

@@ -95,10 +95,10 @@ commit message. A binding without a section here simply gets no metadata injecte
 ## nfse (v1_0)
 
 - binding_dir: `nfse/bindings/v1_0`
-- version: `esquemas-xsd-producao-restrita-20261124 (leiaute 1.04.01)`
-- package: `esquemas-xsd-producao-restrita-20261124.zip`
+- version: `NFSe-ESQUEMAS_XSD-RTC-v1.02-20261020 (leiaute 1.04.01)`
+- package: `esquemas_prod_restrita_20261020.zip`
 - nota_tecnica:
-  `NT SE/CGNFS-e 009 v1.01 (Anexo VI leiaute 1.04.01): indDest and dest move from IBSCBS to the infDPS root right after toma (item 2.11), condominios group, comExt and ajuste fields. Supersedes the 2026-10-20 package in this folder.`
-- published_at: `2026-11-24`
+  `NT SE/CGNFS-e 009 v1.01 (Anexo VI leiaute 1.04.01, schema 1.02): RTC IBS/CBS, finNFSe at infDPS, cServ order and Simples Nacional fields. Supersedes the 2026-02-09 package in this folder.`
+- published_at: `2026-10-20`
 - source_url:
-  `https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/esquemas-xsd-producao-restrita-20261124.zip`
+  `https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/esquemas_prod_restrita_20261020.zip`

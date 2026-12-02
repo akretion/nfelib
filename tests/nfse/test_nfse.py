@@ -95,7 +95,6 @@ class NFseTests(TestCase):
         classification = nfse.infNFSe.DPS.infDPS.IBSCBS.valores.trib
         self.assertEqual(classification.CST, "000")
         self.assertEqual(classification.cClassTrib, "000001")
-        self.assertEqual(nfse.infNFSe.DPS.infDPS.indDest.value, "0")
 
     def test_sample_schema(self):
         schema = etree.XMLSchema(etree.parse(os.path.join(SCHEMAS, "NFSe_v1.01.xsd")))

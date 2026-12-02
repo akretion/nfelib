@@ -11,12 +11,28 @@ Expected format for each section:
 - `package`: human-readable package name (e.g. `Pacote de Liberação 010e v1.01`)
 - `nota_tecnica`: technical note(s) the package implements
 - `published_at`: publication date (YYYY-MM-DD or free text)
+- `production_live_from`: date (YYYY-MM-DD) from which the package is deployed in the
+  national production environment of its authorizer, i.e. from which XML emitted with
+  it is accepted in production. Free text may follow the date.
+- `additive`: `true` when every element, attribute and enumeration of the previous
+  package is still accepted at the same place, i.e. XML valid under the previous package
+  stays valid; `false` when the package moves, renames or drops declarations
+- `notes`: free text on the schedule or the compatibility of the package
 - `source_url`: download URL on the Fazenda portal
 
 The sections are consolidated by the commit that introduces this mechanism and kept up
 to date with the release: every binding package documents the exact published package it
 was generated from, and each schema update commit also records its source package in its
 commit message. A binding without a section here simply gets no metadata injected.
+
+Release rule read from these fields: a stable nfelib release only carries packages whose
+`production_live_from` is past, or that are `additive: true` (the previous layout keeps
+being accepted in production; only the new fields wait for the date). A non-additive
+package with a future or missing date stays out of master, on its own branch, and is
+published as a pre-release until the date, so that homologation testing uses it while
+production users of the stable release keep the live layout. nfelib 3.3.1 shipped the
+non-additive 2026-11-24 NFS-e package six days before its production date and broke the
+OCA/l10n-brazil CI and every emitter of the live layout that upgraded.
 
 ## nfe (v4_0)
 
@@ -25,6 +41,10 @@ commit message. A binding without a section here simply gets no metadata injecte
 - package: `Pacote de Liberação 010f (zip PL_010f_v1.04)`
 - nota_tecnica: `NT 2025.002 v1.50, NT 2026.007 v1.00`
 - published_at: `2026-08-31`
+- production_live_from: `2026-11-16`
+- additive: `false`
+- notes:
+  `NT 2026.007 v1.00 and NT 2025.002 v1.50 kept 16/11/2026 in the SVRS notice of 12/11/2026. Drops gMonoDif, pDifIBS/pDifCBS, qBCMonoRet, vIBSMonoDif/vCBSMonoDif, adRemIBSRet and adRemCBSRet of the previous package.`
 - source_url:
   `https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=8ITFuBLltXs=`
 
@@ -35,6 +55,10 @@ commit message. A binding without a section here simply gets no metadata injecte
 - package: `Pacote de Liberação Distribuição de DF-e v1.04 (zip dir PL_NFeDistDFe_104)`
 - nota_tecnica: `NT 2014.002 v1.40, NT Conjunta 2025.001 (CNPJ alfanumérico)`
 - published_at: `2026-07-03`
+- production_live_from: `2026-07-06`
+- additive: `true`
+- notes:
+  `NT Conjunta 2025.001 (alphanumeric CNPJ): homologação 06/04/2026, produção 06/07/2026. Pattern changes only, no declaration added or removed.`
 - source_url:
   `https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=IzuP2y0G6hk=`
 
@@ -46,6 +70,10 @@ commit message. A binding without a section here simply gets no metadata injecte
   `Pacote de Liberação BPe 1.00b - NT 2026.002 RTC 1.01 (zip PL_BPe_100b_NT2026.002 RTC_1.01)`
 - nota_tecnica: `NT 2026.002 RTC v1.01 (alinhamento do DFeTiposBasicos)`
 - published_at: `2026-06-29 (zip build date)`
+- production_live_from: `2026-08-31`
+- additive: `false`
+- notes:
+  `NT 2026.002 RTC v1.01: layout and rules in production since 31/08/2026; Rej. 310 (IBS/CBS mandatory for CRT 3) has no production date yet. Drops pISEspec of the v1.00 package, which never reached production.`
 - source_url:
   `https://dfe-portal.svrs.rs.gov.br/BPE/DownloadArquivoEstatico/?sistema=BPE&tipoArquivo=2&nomeArquivo=PL_BPe_100b_NT2026.002%20RTC_1.01.zip`
 
@@ -57,6 +85,10 @@ commit message. A binding without a section here simply gets no metadata injecte
   `Schemas XML CT-e - NT 2026.004_RTC v.1.00 (zip dir PL_CTe_400_NT2026.004 RTC_1.00)`
 - nota_tecnica: `NT 2026.004 RTC v1.00`
 - published_at: `2026-10-16 (republicado; zip build date 2026-10-01)`
+- production_live_from: `2026-12-14`
+- additive: `true`
+- notes:
+  `NT 2026.004 RTC v1.00/v1.01: production postponed from 16/11/2026 to 14/12/2026 by the SVRS notice of 12/11/2026. XML of the previous package stays valid; the new groups are rejected in production until the date.`
 - source_url:
   `https://www.cte.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=zeylq8Ib5E0=`
 
@@ -67,6 +99,10 @@ commit message. A binding without a section here simply gets no metadata injecte
 - package: `Pacote de Liberação MDF-e 3.00b (zip dir PL_MDFe_300b_NT012025_1.05)`
 - nota_tecnica: `NT 2025.001`
 - published_at: `2026-04-25 (zip build date)`
+- production_live_from: `2025-10-06`
+- additive: `true`
+- notes:
+  `NT 2025.001 in production since 06/10/2025. The v1.04 package (25/04/2026) only adds procEmi=4 (PAA) and the alphanumeric CNPJ patterns in the events; no production date was published for these additions.`
 - source_url:
   `https://dfe-portal.svrs.rs.gov.br/MDFE/DownloadArquivoEstatico/?sistema=MDFE&tipoArquivo=2&nomeArquivo=PL_MDFe_300b_NT012025_1.04.zip`
 
@@ -78,6 +114,10 @@ commit message. A binding without a section here simply gets no metadata injecte
   `Pacote de Liberação NFCom 1.00 - NT 2026.002 RTC 1.01 (zip PL_NFCOM_1.00_NT2026.002 RTC_1.01)`
 - nota_tecnica: `NT 2026.002 RTC v1.01 (alinhamento do DFeTiposBasicos)`
 - published_at: `2026-05-11 (zip build date)`
+- production_live_from: `2026-08-31`
+- additive: `false`
+- notes:
+  `NT 2026.002 RTC v1.01: production 31/08/2026; Rej. 310 (IBS/CBS mandatory for CRT 3) has no production date yet and v1.01a postpones Rej. 261 to 04/01/2027. Drops pISEspec of the v1.00 package, which never reached production.`
 - source_url:
   `https://dfe-portal.svrs.rs.gov.br/NFCOM/DownloadArquivoEstatico/?sistema=NFCOM&tipoArquivo=2&nomeArquivo=PL_NFCOM_1.00_NT2026.002%20RTC_1.01.zip`
 
@@ -89,6 +129,10 @@ commit message. A binding without a section here simply gets no metadata injecte
   `Pacote de Schemas que acompanha a NT 2026.002 RTC (zip PL_NF3E_1.00a_NT2026.002 RTC_1.01)`
 - nota_tecnica: `NT 2026.002 RTC v1.01`
 - published_at: `2026-06-29`
+- production_live_from: `2026-08-31`
+- additive: `false`
+- notes:
+  `NT 2026.002 RTC v1.01: production 31/08/2026; Rej. 310 (IBS/CBS mandatory for CRT 3) has no production date yet. Drops pISEspec of the v1.00 package, which never reached production.`
 - source_url:
   `https://dfe-portal.svrs.rs.gov.br/NF3E/DownloadArquivoEstatico/?sistema=NF3E&tipoArquivo=2&nomeArquivo=PL_NF3E_1.00a_NT2026.002%20RTC_1.01.zip`
 
@@ -100,5 +144,9 @@ commit message. A binding without a section here simply gets no metadata injecte
 - nota_tecnica:
   `NT SE/CGNFS-e 009 v1.01 (Anexo VI leiaute 1.04.01, schema 1.02): RTC IBS/CBS, finNFSe at infDPS, cServ order and Simples Nacional fields. Supersedes the 2026-02-09 package in this folder.`
 - published_at: `2026-10-20`
+- production_live_from: `2026-10-20`
+- additive: `false`
+- notes:
+  `NT SE/CGNFS-e 009 release 1 (leiaute 1.04.01): moves finNFSe to the infDPS root and reorders cServ, so XML of the 2026-02-09 package is not valid anymore. Accepted by the national production environment (emitters authorize with it as of 2026-12-01); the ADN cronograma lists releases 1-3 in production on 2026-12-07. The release 2 package of 2026-11-24 (indDest and dest at the infDPS root) stays out of master until that date (branch nfse-nt009-r2).`
 - source_url:
   `https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/esquemas_prod_restrita_20261020.zip`

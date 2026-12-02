@@ -63,6 +63,9 @@ def _load_schema_metadata() -> dict[str, dict[str, str]]:
             "package",
             "nota_tecnica",
             "published_at",
+            "production_live_from",
+            "additive",
+            "notes",
             "source_url",
         ):
             match = re.search(rf"{field}:\s*`([^`]*)`", section)
@@ -116,6 +119,9 @@ SCHEMA_VERSION: str = {meta.get("version", "")!r}
 SCHEMA_PACKAGE: str = {meta.get("package", "")!r}
 NOTA_TECNICA: str = {meta.get("nota_tecnica", "")!r}
 PUBLISHED_AT: str = {meta.get("published_at", "")!r}
+PRODUCTION_LIVE_FROM: str = {meta.get("production_live_from", "")!r}
+ADDITIVE: str = {meta.get("additive", "")!r}
+NOTES: str = {meta.get("notes", "")!r}
 SOURCE_URL: str = {meta.get("source_url", "")!r}
 GENERATED_AT: str = {generated_at!r}
 

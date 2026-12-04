@@ -37,16 +37,16 @@ OCA/l10n-brazil CI and every emitter of the live layout that upgraded.
 ## nfe (v4_0)
 
 - binding_dir: `nfe/bindings/v4_0`
-- version: `PL_010f`
-- package: `Pacote de Liberação 010f (zip PL_010f_v1.04)`
-- nota_tecnica: `NT 2025.002 v1.50, NT 2026.007 v1.00`
-- published_at: `2026-08-31`
-- production_live_from: `2026-11-16`
-- additive: `false`
+- version: `PL_010h`
+- package: `Pacote de Liberação 010h (zip PL_010h_v1.03)`
+- nota_tecnica: `NT 2026.005 v1.01, NT 2026.006 v1.00, NT 2026.008 v1.00`
+- published_at: `2026-11-12 (zip build date)`
+- production_live_from: `2026-12-14`
+- additive: `true`
 - notes:
-  `NT 2026.007 v1.00 and NT 2025.002 v1.50 kept 16/11/2026 in the SVRS notice of 12/11/2026. Drops gMonoDif, pDifIBS/pDifCBS, qBCMonoRet, vIBSMonoDif/vCBSMonoDif, adRemIBSRet and adRemCBSRet of the previous package.`
+  `NT 2026.005 v1.01 moved production from 16/11/2026 to 14/12/2026; homologation since 26/10/2026. Cumulative over PL_010g. Adds emit/tpRegimeIBSCBS, det/prod/cAtivSN and the gTribSN group (gIBSSN/gCBSSN) of the Simples Nacional, besides the PL_010g additions (vUnComLiq/vProdLiq, ICMSPrevistoPagtoAntecip, vProdLiqTot, gPgtoVinc), all optional. The only drops are the TRBSN simple type, which no element used, and gIBSCBSMono of TTribNFCe, a type the NF-e layout does not reference (it uses TTribNFe), so XML valid under PL_010f stays valid.`
 - source_url:
-  `https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=8ITFuBLltXs=`
+  `https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=YhWikFoTxUo=`
 
 ## nfe_dist_dfe (v1_0)
 

@@ -150,3 +150,14 @@ OCA/l10n-brazil CI and every emitter of the live layout that upgraded.
   `NT SE/CGNFS-e 009 release 1 (leiaute 1.04.01): moves finNFSe to the infDPS root and reorders cServ, so XML of the 2026-02-09 package is not valid anymore. Accepted by the national production environment (emitters authorize with it as of 2026-12-01); the ADN cronograma lists releases 1-3 in production on 2026-12-07. The release 2 package of 2026-11-24 (indDest and dest at the infDPS root) stays out of master until that date (branch nfse-nt009-r2).`
 - source_url:
   `https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/esquemas_prod_restrita_20261020.zip`
+
+## gnre (v2_0)
+
+- binding_dir: `gnre/bindings/v2_0`
+- version: `GNRE_MIC_v2.15 (leiaute 2.00)`
+- package:
+  `Manual de Integração do Contribuinte GNRE v2.15 (16 XSD, leiautes 1.00 e 2.00)`
+- nota_tecnica:
+  `Manual de Integração do Contribuinte v2.15; o leiaute 2.00 traz o CNPJ alfanumérico no documento de origem e o qrcodePayload (PIX) no resultado.`
+- published_at: `2026-06-18 (data do PDF do manual)`
+- source_url: `https://www.gnre.pe.gov.br:444/gnre/v/automacao/baixarManual`

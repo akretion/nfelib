@@ -70,6 +70,10 @@ OCA/l10n-brazil CI and every emitter of the live layout that upgraded.
   `Pacote de Liberação BPe 1.00b - NT 2026.004 RTC 1.00 (zip PL_BPe_100b_NT2026.004 RTC_1.00)`
 - nota_tecnica: `NT 2026.004 RTC v1.00`
 - published_at: `2026-10-05`
+- production_live_from: `2026-12-14`
+- additive: `false`
+- notes:
+  `RTC production moved from 16/11/2026 to 14/12/2026 by the SVRS notice of 12/11/2026 (NT 2026.004 v1.01); homologation since 26/10/2026. Everything is additive (optional vBPLiq in every modal, enderComp now minOccurs=0, documentation only) except the new [!-ÿ]{8}|[!-ÿ]{10} pattern on cBenef: a benefit code of another length, accepted under NT 2026.002 RTC 1.01, is rejected from now on. Superseded by the 11/11/2026 republication of NT 2026.004 v1.01.`
 - source_url:
   `https://www.cte.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=Sg8mFlS0NF4=`
 

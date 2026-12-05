@@ -91,6 +91,7 @@
 					<CNPJ>00000000000000</CNPJ>
 					<xNome>EMPRESA TOMADORA DE TESTE LTDA</xNome>
 				</toma>
+				<indDest>0</indDest>
 				<serv>
 					<locPrest>
 						<cLocPrestacao>4202404</cLocPrestacao>
@@ -117,7 +118,6 @@
 				</valores>
 				<IBSCBS>
 					<cIndOp>100301</cIndOp>
-					<indDest>0</indDest>
 					<valores>
 						<trib>
 							<CST>000</CST>

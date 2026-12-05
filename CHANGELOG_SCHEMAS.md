@@ -12,8 +12,8 @@ Expected format for each section:
 - `nota_tecnica`: technical note(s) the package implements
 - `published_at`: publication date (YYYY-MM-DD or free text)
 - `production_live_from`: date (YYYY-MM-DD) from which the package is deployed in the
-  national production environment of its authorizer, i.e. from which XML emitted with
-  it is accepted in production. Free text may follow the date.
+  national production environment of its authorizer, i.e. from which XML emitted with it
+  is accepted in production. Free text may follow the date.
 - `additive`: `true` when every element, attribute and enumeration of the previous
   package is still accepted at the same place, i.e. XML valid under the previous package
   stays valid; `false` when the package moves, renames or drops declarations

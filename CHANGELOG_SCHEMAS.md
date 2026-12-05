@@ -41,6 +41,10 @@ OCA/l10n-brazil CI and every emitter of the live layout that upgraded.
 - package: `Pacote de Liberação 010g v1.03 (zip PL_010g_v1.03)`
 - nota_tecnica: `NT 2026.006 v1.00, NT 2026.008 v1.00`
 - published_at: `2026-10-26`
+- production_live_from: `2026-12-14`
+- additive: `true`
+- notes:
+  `RTC production moved from 16/11/2026 to 14/12/2026 (SVRS notice of 12/11/2026, NT 2026.005 v1.01); homologation since 26/10/2026. Additive: the only drops are the unused TRBSN simple type and the gIBSCBSMono alternative of TTribNFCe, a type the NF-e layout does not reference (it uses TTribNFe), so XML valid under PL_010f stays valid. Adds the optional vUnComLiq/vProdLiq, ICMSPrevistoPagtoAntecip, vProdLiqTot and gPgtoVinc groups.`
 - source_url:
   `https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=EQhOQMgipXY=`
 

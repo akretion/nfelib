@@ -80,17 +80,17 @@ OCA/l10n-brazil CI and every emitter of the live layout that upgraded.
 ## cte (v4_0)
 
 - binding_dir: `cte/bindings/v4_0`
-- version: `PL_CTe_400_NT2026.004 RTC_1.00`
+- version: `PL_CTe_400_NT2026.005 RTC SN_1.00`
 - package:
-  `Schemas XML CT-e - NT 2026.004_RTC v.1.00 (zip dir PL_CTe_400_NT2026.004 RTC_1.00)`
-- nota_tecnica: `NT 2026.004 RTC v1.00`
-- published_at: `2026-10-16 (republicado; zip build date 2026-10-01)`
+  `Schemas XML CT-e - NT 2026.005_RTC SN v.1.00 (zip dir PL_CTe_400_NT2026.005 RTC SN_1.00)`
+- nota_tecnica: `NT 2026.005 v1.00 (Simples Nacional), NT 2026.004 RTC v1.01`
+- published_at: `2026-11-11 (republicado; zip build date 2026-10-15)`
 - production_live_from: `2026-12-14`
 - additive: `true`
 - notes:
-  `NT 2026.004 RTC v1.00/v1.01: production postponed from 16/11/2026 to 14/12/2026 by the SVRS notice of 12/11/2026. XML of the previous package stays valid; the new groups are rejected in production until the date.`
+  `Cumulative over PL_CTe_400_NT2026.004 RTC_1.00 and additive: the new declarations are all optional (emit/tpRegimeIBSCBS, the gMultaJuros/chCTeRef group of NT 2026.004 v1.01, gTribSN/gIBSSN/gCBSSN of the Simples Nacional, and the two new event schemas evTributacaoSN/evCancTributacaoSN), and xDecPag becomes optional. The SVRS notice of 12/11/2026 moved the NT 2026.004 and NT 2026.005 schemas from 16/11/2026 to 14/12/2026, and NT 2026.005 v1.01 only restates that date. The 412140 Tributação do SN event still has no production date.`
 - source_url:
-  `https://www.cte.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=zeylq8Ib5E0=`
+  `https://www.cte.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=jLXuXo1j17A=`
 
 ## mdfe (v3_0)
 

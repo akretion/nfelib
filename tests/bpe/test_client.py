@@ -165,6 +165,9 @@ class BpeClientTest(TestCase):
         bpe = etree.fromstring(sent)
         self.assertEqual(bpe.tag, f"{{{BPE_NS}}}BPe")
         self.assertIsNotNone(bpe.find(f"{{{DS_NS}}}Signature"))
+        # the sample carries the mandatory infBPeSupl group, so what goes on
+        # the wire is valid against the official schema, signature included.
+        self.assertEqual(Bpe.schema_validation(sent.decode()), [])
 
     @mock.patch.object(DefaultTransport, "post")
     def test_cancela_documento(self, mock_post):

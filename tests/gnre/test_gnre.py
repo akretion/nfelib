@@ -19,6 +19,11 @@ def test_schema_metadata_is_injected():
     assert bindings.SCHEMA_VERSION
     assert bindings.SCHEMA_PACKAGE
     assert bindings.SOURCE_URL.startswith("https://")
+    # GNRE is a new document and layout 2.00 is the one production accepts,
+    # so the package is additive and already live (README release policy).
+    assert bindings.PRODUCTION_LIVE_FROM.startswith("2021-04-01")
+    assert bindings.ADDITIVE == "true"
+    assert bindings.NOTES
 
 
 def test_lote_sample_validates_against_xsd():

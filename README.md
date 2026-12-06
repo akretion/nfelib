@@ -322,6 +322,74 @@ would be possible, for example, to issue the future NF-e 5.0 and still import
 an NF-e 4.0.
 
 
+### Production date, additivity and what a release may carry
+
+The Fazenda publishes a schema package to its test environment (homologation)
+weeks before the authorizer's production environment accepts it, and that
+switch date moves. Each binding package records the resulting facts in
+[CHANGELOG_SCHEMAS.md](CHANGELOG_SCHEMAS.md), and nfelib injects them into the
+`__init__.py` of the matching `bindings/<version>/` package as
+`SCHEMA_VERSION`, `PUBLISHED_AT`, `PRODUCTION_LIVE_FROM`, `ADDITIVE` and
+`NOTES`:
+
+* `published_at` — when the authority published the package; homologation can
+  use it from then on.
+* `production_live_from` — the date the authorizer deploys the package in
+  production, i.e. from which it accepts XML built with it. For a non-additive
+  package it is also the date the previous layout stops being accepted, so it
+  is the date releases are timed on. Read it on the authority's cronograma
+  when you rely on it: it slips.
+* `additive` — `true` when every element, attribute and enumeration of the
+  previous package is still declared, at the same place, so XML valid under
+  the previous package stays valid; `false` when the package moves, renames
+  or drops declarations. The test is on instances: a tightened pattern or a
+  new mandatory element makes a package non-additive even when no declaration
+  was removed.
+
+The schema package version describes the XSDs a nfelib install carries; the
+nfelib release itself is `nfelib.__version__`:
+
+```python
+>>> import nfelib
+>>> nfelib.__version__  # the version published on PyPI
+'3.3.2'
+>>> from nfelib.nfe.bindings.v4_0 import (
+...     SCHEMA_VERSION, PRODUCTION_LIVE_FROM, ADDITIVE)
+>>> SCHEMA_VERSION, PRODUCTION_LIVE_FROM, ADDITIVE
+('PL_010h', '2026-12-14', 'true')
+```
+
+A published (stable) nfelib version only carries schema packages that
+production already accepts, or that are purely additive. Additivity is what
+makes shipping early harmless: every previous declaration is still there, so
+the live layout keeps validating and a consumer that keeps emitting it is not
+affected. It does not make the new declarations usable early: production still
+validates with the previous XSD and rejects unknown elements until its own
+deployment, so business code that fills the new groups must not ship before
+`production_live_from`, even when the bindings are already published.
+
+A non-additive package whose production date is still in the future is not
+part of a published nfelib version. Until the switch it lives on its own
+branch — and on a PyPI pre-release when one is needed — so that homologation
+stacks and pull requests can already use the new layout. Such a branch is for
+testing and for a few hours or days of early adoption, never a production
+target: install it explicitly, not as an implicit `latest`:
+
+```bash
+# a pre-release built from the branch (version is an example)
+pip install "nfelib==3.4.0rc1"
+# or the branch itself, for a few hours or days of early adoption
+pip install "nfelib[soap] @ git+https://github.com/akretion/nfelib@<branch>"
+```
+
+A production deployment stays on the stable release: before the switch the
+authorizer rejects the new layout, after it rejects the old one. On the
+production date the package becomes eligible for a stable release, and the
+emitters move to it the same day; a pull request against
+[OCA/l10n-brazil](https://github.com/OCA/l10n-brazil) that was pinned to the
+pre-release moves to `>=X.Y.Z` in that same merge.
+
+
 ## Credits
 
 nfelib builds on the work of other open source projects of the Brazilian

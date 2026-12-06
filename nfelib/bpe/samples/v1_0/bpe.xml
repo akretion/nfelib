@@ -82,4 +82,7 @@
       <vPag>100.00</vPag>
     </pag>
   </infBPe>
+  <infBPeSupl>
+    <qrCodBPe>https://www.fazenda.gov.br/bpe/qrcode?chBPe=35260712345678000195630010000000011234567890&amp;tpAmb=2</qrCodBPe>
+  </infBPeSupl>
 </BPe>

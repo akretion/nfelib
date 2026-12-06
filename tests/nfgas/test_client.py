@@ -169,6 +169,7 @@ class NfgasClientTest(TestCase):
         nfgas = etree.fromstring(sent)
         self.assertEqual(nfgas.tag, f"{{{NFGAS_NS}}}NFGas")
         self.assertIsNotNone(nfgas.find(f"{{{DS_NS}}}Signature"))
+        self.assertEqual(Nfgas.schema_validation(sent.decode()), [])
 
     @mock.patch.object(DefaultTransport, "post")
     def test_cancela_documento(self, mock_post):

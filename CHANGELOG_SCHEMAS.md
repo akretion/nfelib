@@ -209,3 +209,18 @@ OCA/l10n-brazil CI and every emitter of the live layout that upgraded.
   `NT 2026.001 v1.00: homologation 30/11/2026, production 14/12/2026 (kept by the SVRS notice of 12/11/2026, Obs. 3: the date was already in the original publication). New document: nfelib had no NF-e ABI binding before, so nothing of a previous layout is dropped; the document becomes emitting in production on 14/12/2026. On 21/11/2026 the national NF-e portal still listed only the 1.00 package published on 2026-09-02, older than NT 2026.001; the SVRS package above is the one that implements the NT. The zip also ships a LEIA-ME.txt and a validar_eventos.py helper, which are not committed.`
 - source_url:
   `https://dfe-portal.svrs.rs.gov.br/NFABI/DownloadArquivoEstatico/?sistema=NFABI&tipoArquivo=2&nomeArquivo=PL_NFeABI_1.00_NT2026.001_v1.06.zip`
+
+## gnre (v2_0)
+
+- binding_dir: `gnre/bindings/v2_0`
+- version: `GNRE_MIC_v2.17 (leiaute 2.00)`
+- package:
+  `Manual de Integração do Contribuinte GNRE v2.17 (zip baixarManual, 16 XSD, leiautes 1.00 e 2.00)`
+- nota_tecnica:
+  `Manual de Integração do Contribuinte v2.17; o leiaute 2.00 traz o CNPJ alfanumérico no documento de origem e o qrcodePayload (PIX) no resultado.`
+- published_at: `2026-09-03`
+- production_live_from: `2021-04-01`
+- additive: `true`
+- notes:
+  `Novo documento: o nfelib não tinha binding de GNRE, então nenhum layout anterior pode quebrar. O leiaute 2.00 é aceito pelo portal desde 02/04/2019 e o leiaute 1.00 deixou de ser aceito em 31/03/2021, então 2.00 é o layout de produção há anos; o pacote ainda traz as mensagens 1.00 que os serviços de consulta usam. Os 16 XSD do pacote v2.17 são byte a byte os da v2.15: v2.16 (25/08/2026) e v2.17 (03/09/2026) só documentam o controle de requisições excessivas (item 3.2.2), que o cliente já trata como HTTP 429 com Retry-After.`
+- source_url: `https://www.gnre.pe.gov.br:444/gnre/v/automacao/baixarManual`

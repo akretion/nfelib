@@ -32,6 +32,7 @@ print:
 | **NFGas** (piped gas) | yes | SOAP: authorize (synchronous), events, consultation | no |
 | **NFAg** (water and sanitation) | yes | SOAP: authorize (synchronous), events, consultation | no |
 | **NF-e ABI** (real estate sale) | yes | no | no |
+| **GNRE** (state tax guide) | yes | SOAP: lot reception and result (asynchronous), UF configuration | no |
 
 Our goal is to make nfelib the default Python library for electronic
 invoicing in Brazil. The library is used extensively by the
@@ -73,7 +74,7 @@ Optional features (install only what you need):
 ```bash
 pip install nfelib[sign]   # XML signing with A1 certificates
 pip install nfelib[pdf]    # PDF printing (BrazilFiscalReport)
-pip install nfelib[soap]   # SOAP transmission clients (NF-e, CT-e, MDF-e, BP-e, DC-e, NFGas, NFAg)
+pip install nfelib[soap]   # SOAP transmission clients (NF-e, CT-e, MDF-e, BP-e, DC-e, NFGas, NFAg, GNRE)
 pip install nfelib[nfse]   # REST client for the national NFS-e (ADN)
 ```
 
@@ -249,6 +250,13 @@ ret = mde.ciencia_da_operacao(chave, cnpj_cpf)
 ret = mde.confirmacao_da_operacao(chave, cnpj_cpf)
 ret = mde.desconhecimento_da_operacao(chave, cnpj_cpf)
 ret = mde.operacao_nao_realizada(chave, cnpj_cpf, justificativa)
+
+# GNRE Online (Portal GNRE): lot reception, lot result and UF configuration
+from nfelib.gnre.client.v2_0 import GnreClient
+gnre = GnreClient(ambiente="2", pkcs12_data=pkcs12_bytes, pkcs12_password="password")
+recibo = gnre.envia_lote(lote)                      # TloteGnre binding or its XML
+resultado = gnre.consulta_lote(recibo.recibo.numero, incluir_pdf_guias=True)
+config = gnre.consulta_config_uf(uf="SP")
 ```
 
 Support status (**BETA**, API may change):
@@ -259,10 +267,13 @@ Support status (**BETA**, API may change):
 | CT-e | yes (synchronous) | not yet |
 | MDF-e | yes (synchronous) | cancel, encerramento |
 | BP-e / DC-e / NFGas / NFAg | yes (synchronous) | cancel, generic event |
+| GNRE | lot reception and result (asynchronous) | UF configuration query |
 
 The BP-e, DC-e, NFGas and NFAg WSDL are only served to a client certificate:
 their SOAP modules follow the MOC of each document and were not checked against
-the WSDL nor in homologation yet.
+the WSDL nor in homologation yet. The GNRE WSDL is certificate-gated as well;
+the copies under `nfelib/gnre/wsdl/v2_0` drive its namespaces and actions, and
+the client round trips were exercised in the homologation portal.
 
 The same clients power the DF-e distribution services (`NFeDistribuicaoDFe` and
 `CTeDistribuicaoDFe`, polling the documents sent to your CNPJ) and the

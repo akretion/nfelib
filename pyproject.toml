@@ -78,6 +78,7 @@ test = [
     "beautifulsoup4",
     "pandas",
     "brazil-fiscal-client",
+    "xmlschema",
 ]
 
 [tool.setuptools]

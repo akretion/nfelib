@@ -178,6 +178,8 @@ class DceClientTest(TestCase):
         self.assertEqual(
             dce.find(f"{{{DCE_NS}}}infDCe").get("Id"), self.dce_obj.infDCe.Id
         )
+        # the document that goes on the wire is valid against the schema
+        self.assertEqual(Dce.schema_validation(etree.tostring(dce).decode()), [])
 
     @mock.patch.object(DefaultTransport, "post")
     def test_cancela_documento(self, mock_post):

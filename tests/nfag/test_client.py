@@ -169,6 +169,7 @@ class NfagClientTest(TestCase):
         nfag = etree.fromstring(sent)
         self.assertEqual(nfag.tag, f"{{{NFAG_NS}}}NFAg")
         self.assertIsNotNone(nfag.find(f"{{{DS_NS}}}Signature"))
+        self.assertEqual(Nfag.schema_validation(sent.decode()), [])
 
     @mock.patch.object(DefaultTransport, "post")
     def test_cancela_documento(self, mock_post):

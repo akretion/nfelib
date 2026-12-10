@@ -6,7 +6,7 @@
            attributeFormDefault="unqualified" 
            elementFormDefault="qualified">
   <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd"/>
-  <xs:include schemaLocation="tiposComplexos_v1.01.xsd"/>
+  <xs:include schemaLocation="tiposComplexos_v1.02.xsd"/>
   <xs:element name="NFSe" type="TCNFSe">
     <xs:annotation>
       <xs:documentation>Schema XML da Nota Fiscal de Serviços Eletrônica - NFS-e</xs:documentation>

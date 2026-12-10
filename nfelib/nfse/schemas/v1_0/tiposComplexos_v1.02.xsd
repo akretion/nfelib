@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" targetNamespace="http://www.sped.fazenda.gov.br/nfse" xmlns="http://www.sped.fazenda.gov.br/nfse" xmlns:ds="http://www.w3.org/2000/09/xmldsig#" xmlns:xs="http://www.w3.org/2001/XMLSchema">
 	<xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd"/>
-	<xs:include schemaLocation="tiposSimples_v1.01.xsd"/>
+	<xs:include schemaLocation="tiposSimples_v1.02.xsd"/>
 	<!--TIPO COMPLEXO NFS-e-->
 	<xs:complexType name="TCNFSe">
 		<xs:sequence>
@@ -134,6 +134,11 @@
 					</xs:documentation>
 				</xs:annotation>
 			</xs:element>
+			<xs:element name="emitRepres" type="TCEmitRepres" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Grupo de informações do representante do emitente.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
 			<xs:element name="valores" type="TCValoresNFSe">
 				<xs:annotation>
 					<xs:documentation>
@@ -223,6 +228,23 @@
 					<xs:documentation>E-mail do emitente.</xs:documentation>
 				</xs:annotation>
 			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TCEmitRepres">
+		<xs:sequence>
+			<xs:element name="indRepresentacao">
+				<xs:simpleType>
+					<xs:restriction base="xs:byte">
+						<xs:enumeration value="1"/>
+						<xs:enumeration value="2"/>
+						<xs:enumeration value="3"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:choice>
+				<xs:element name="CNPJ" type="TSCNPJ"/>
+				<xs:element name="CPF" type="TSCPF"/>
+			</xs:choice>
 		</xs:sequence>
 	</xs:complexType>
 	<!--TIPO COMPLEXO DOS VALORES DA NFS-e-->
@@ -1352,7 +1374,7 @@
 					</xs:annotation>
 				</xs:element>
 			</xs:choice>
-			<xs:element name="gAjusteBCLocImoveis" type="TCRTCValoresBCImoveis" minOccurs="0" maxOccurs="1000">
+			<xs:element name="gAjusteBCLocImoveis" type="TCRTCValoresBCImoveis" minOccurs="0" maxOccurs="10">
 				<xs:annotation>
 					<xs:documentation>
 						Grupo de informações relativas a valores de ajuste (dedução/redução) da Base de Cálculo do IBS e da CBS referentes às operações de locação, cessão onerosa ou arrendamento de bens imóveis
@@ -1815,7 +1837,7 @@
 					</xs:documentation>
 				</xs:annotation>
 			</xs:element>
-			<xs:element name="trib" type="TCInfoTributacao">
+			<xs:element name="trib" type="TCInfoTributacao" minOccurs="0">
 				<xs:annotation>
 					<xs:documentation>
 						Grupo de informações relacionados aos tributos relacionados ao serviço prestado
@@ -2698,18 +2720,18 @@
 					</xs:documentation>
 				</xs:annotation>
 			</xs:element>
+			<xs:element name="xTpDesconto" type="TSDesc150">
+				<xs:annotation>
+					<xs:documentation>
+						Descrição do tipo do desconto aplicado pelo Condomínio.
+					</xs:documentation>
+				</xs:annotation>
+			</xs:element>
 			<xs:element name="vDesconto" type="TSDec15V2">
 				<xs:annotation>
 					<xs:documentation>
 						Valor do desconto em R$.
 						Os valores informados em vDesconto devem corresponder aos valores de vDescIncond e vDescCond, conforme o tipo de desconto (tpDesconto) informado.
-					</xs:documentation>
-				</xs:annotation>
-			</xs:element>
-			<xs:element name="xTpDesconto" type="TSDesc150">
-				<xs:annotation>
-					<xs:documentation>
-						Descrição do tipo do desconto aplicado pelo Condomínio.
 					</xs:documentation>
 				</xs:annotation>
 			</xs:element>

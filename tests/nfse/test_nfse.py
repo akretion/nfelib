@@ -11,9 +11,9 @@ from xsdata.formats.dataclass.serializers import XmlSerializer
 from xsdata.formats.dataclass.serializers.config import SerializerConfig
 
 from nfelib.nfse.bindings.v1_0 import (
-    dps_v1_01,
-    nfse_v1_01,
-    ped_reg_evento_v1_01,  # noqa: F401
+    dps_v1_02,
+    nfse_v1_02,
+    ped_reg_evento_v1_02,  # noqa: F401
 )
 
 SAMPLES = os.path.join("nfelib", "nfse", "samples", "v1_0")
@@ -74,9 +74,9 @@ class NFseTests(TestCase):
                 break
 
     def test_in_out_nfse_ibscbs(self):
-        """The 1.01 sample (tax reform groups) round-trips unchanged."""
+        """The 1.02 sample (tax reform groups) round-trips unchanged."""
         input_file = os.path.join(SAMPLES, "nfse-ibscbs.xml")
-        obj = XmlParser().from_path(Path(input_file), nfse_v1_01.Nfse)
+        obj = XmlParser().from_path(Path(input_file), nfse_v1_02.Nfse)
         serializer = XmlSerializer(config=SerializerConfig(indent="  "))
         xml = serializer.render(obj=obj, ns_map={None: NAMESPACE})
 
@@ -87,7 +87,7 @@ class NFseTests(TestCase):
         assert len(main.diff_files(input_file, output_file)) == 0
 
     def test_ibscbs_groups(self):
-        nfse = nfse_v1_01.Nfse.from_path(os.path.join(SAMPLES, "nfse-ibscbs.xml"))
+        nfse = nfse_v1_02.Nfse.from_path(os.path.join(SAMPLES, "nfse-ibscbs.xml"))
         totals = nfse.infNFSe.IBSCBS.totCIBS
         self.assertEqual(nfse.infNFSe.IBSCBS.valores.vBC, "1000.00")
         self.assertEqual(totals.gIBS.vIBSTot, "1.00")
@@ -98,24 +98,24 @@ class NFseTests(TestCase):
         self.assertEqual(nfse.infNFSe.DPS.infDPS.indDest.value, "0")
 
     def test_sample_schema(self):
-        schema = etree.XMLSchema(etree.parse(os.path.join(SCHEMAS, "NFSe_v1.01.xsd")))
+        schema = etree.XMLSchema(etree.parse(os.path.join(SCHEMAS, "NFSe_v1.02.xsd")))
         doc = etree.parse(os.path.join(SAMPLES, "nfse-ibscbs.xml"))
         self.assertTrue(schema.validate(doc), schema.error_log)
 
     def test_dps_schema_validation(self):
-        nfse = nfse_v1_01.Nfse.from_path(os.path.join(SAMPLES, "nfse-ibscbs.xml"))
-        dps = dps_v1_01.Dps(infDPS=nfse.infNFSe.DPS.infDPS, versao="1.01")
-        self.assertTrue(dps_v1_01.Dps._get_schema_path().endswith("DPS_v1.01.xsd"))
+        nfse = nfse_v1_02.Nfse.from_path(os.path.join(SAMPLES, "nfse-ibscbs.xml"))
+        dps = dps_v1_02.Dps(infDPS=nfse.infNFSe.DPS.infDPS, versao="1.02")
+        self.assertTrue(dps_v1_02.Dps._get_schema_path().endswith("DPS_v1.02.xsd"))
         self.assertEqual(dps.validate_xml(), [])
 
     def test_legacy_100_dps_still_reads(self):
-        """A 1.00 document is read and re-serialized unchanged by the 1.01
+        """A 1.00 document is read and re-serialized unchanged by the 1.02
         bindings: the 1.00 layouts stay importable from the single v1_0 folder.
         """
         for filename in ["dps-regime-normal.xml", "dps-simples.xml"]:
             input_file = os.path.join(SAMPLES, filename)
-            obj = dps_v1_01.Dps.from_path(input_file)
-            self.assertIsInstance(obj, dps_v1_01.Dps)
+            obj = dps_v1_02.Dps.from_path(input_file)
+            self.assertIsInstance(obj, dps_v1_02.Dps)
             self.assertEqual(obj.versao, "1.00")
             output_file = "tests/output_nfse_dps_legacy.xml"
             with open(output_file, "w") as f:

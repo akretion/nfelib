@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<NFSe versao="1.01" xmlns="http://www.sped.fazenda.gov.br/nfse">
-	<infNFSe Id="NFS42024042200000000000000000000000000126031234567892">
+<NFSe versao="1.02" xmlns="http://www.sped.fazenda.gov.br/nfse">
+	<infNFSe Id="NFS420240422000000000000000000000000001260300007A1B29">
 		<xLocEmi>Blumenau</xLocEmi>
 		<xLocPrestacao>Blumenau</xLocPrestacao>
 		<nNFSe>1</nNFSe>
@@ -68,7 +68,7 @@
 				</gCBS>
 			</totCIBS>
 		</IBSCBS>
-		<DPS versao="1.01">
+		<DPS versao="1.02">
 			<infDPS Id="DPS420240420000000000000000007000000000000001">
 				<tpAmb>2</tpAmb>
 				<dhEmi>2026-03-10T10:00:00-03:00</dhEmi>
@@ -132,7 +132,7 @@
 		<SignedInfo>
 			<CanonicalizationMethod Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>
 			<SignatureMethod Algorithm="http://www.w3.org/2001/04/xmldsig-more#rsa-sha256"/>
-			<Reference URI="#NFS42024042200000000000000000000000000126031234567892">
+			<Reference URI="#NFS420240422000000000000000000000000001260300007A1B29">
 				<Transforms>
 					<Transform Algorithm="http://www.w3.org/2000/09/xmldsig#enveloped-signature"/>
 					<Transform Algorithm="http://www.w3.org/TR/2001/REC-xml-c14n-20010315"/>

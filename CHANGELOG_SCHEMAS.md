@@ -139,17 +139,17 @@ OCA/l10n-brazil CI and every emitter of the live layout that upgraded.
 ## nfse (v1_0)
 
 - binding_dir: `nfse/bindings/v1_0`
-- version: `NFSe-ESQUEMAS_XSD-RTC-v1.02-20261020 (leiaute 1.04.01)`
-- package: `esquemas_prod_restrita_20261020.zip`
+- version: `esquemas-xsd-producao-restrita-20261208 (versao 1.02, leiaute 1.04.02)`
+- package: `esquemas-xsd-producao-restrita-20261208.zip`
 - nota_tecnica:
-  `NT SE/CGNFS-e 009 v1.01 (Anexo VI leiaute 1.04.01, schema 1.02): RTC IBS/CBS, finNFSe at infDPS, cServ order and Simples Nacional fields. Supersedes the 2026-02-09 package in this folder.`
-- published_at: `2026-10-20`
-- production_live_from: `2026-10-20`
+  `NT SE/CGNFS-e 009 v1.02 (Anexo VI leiaute 1.04.02): optional emitRepres group with indRepresentacao and representative CNPJ/CPF, and new NFS-e identifier patterns including the DPS series. Supersedes the 2026-11-24 package in this folder.`
+- published_at: `2026-12-08`
+- production_live_from: `2026-12-07`
 - additive: `false`
 - notes:
-  `NT SE/CGNFS-e 009 release 1 (leiaute 1.04.01): moves finNFSe to the infDPS root and reorders cServ, so XML of the 2026-02-09 package is not valid anymore. Accepted by the national production environment (emitters authorize with it as of 2026-12-01); the ADN cronograma lists releases 1-3 in production on 2026-12-07. The release 2 package of 2026-11-24 (indDest and dest at the infDPS root) stays out of master until that date (branch nfse-nt009-r2).`
+  `NT SE/CGNFS-e 009 v1.02 adds optional emitRepres to NFSe and event, with indRepresentacao and representative CNPJ/CPF, and changes the NFS-e Id, chNFSe, PRE and EVT patterns to include the DPS series and a four-character alphanumeric random code. TVerNFSe now accepts only 1.02, so the package is non-additive even though its declaration diff only adds eight declarations and removes or moves none: previous 1.00 and 1.01 instances are rejected with E1235. The national production switch for NT 009 releases 1-3 remains 2026-12-07 (ADN cronograma); this package supersedes 2026-11-24 in restricted production.`
 - source_url:
-  `https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/esquemas_prod_restrita_20261020.zip`
+  `https://www.gov.br/nfse/pt-br/biblioteca/documentacao-tecnica/producao-restrita/esquemas-xsd-producao-restrita-20261208.zip`
 
 ## dce (v1_0)
 

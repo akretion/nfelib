@@ -36,8 +36,8 @@ class CommonMixin:
     @classmethod
     def from_path(cls, path: str) -> Any:
         """Parse xml at given path and return an instance of the class."""
-        xml = Path(path).read_text()
-        return cls.from_xml(xml)
+        # bytes: the parser honors the BOM/XML declaration, not the locale encoding
+        return XmlParser().from_bytes(Path(path).read_bytes())
 
     @classmethod
     def schema_validation(cls, xml: str, schema_path: str | None = None) -> list:

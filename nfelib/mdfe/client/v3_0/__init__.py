@@ -58,6 +58,7 @@ from nfelib.mdfe.soap.v3_0.mdferecepcaosinc import (
 from nfelib.mdfe.soap.v3_0.mdfestatusservico import (
     MdfeStatusServicoSoap12MdfeStatusServicoMdf,
 )
+from nfelib.utils.identifiers import is_chave_acesso, is_cnpj
 
 # --- Logging ---
 _logger = logging.getLogger(__name__)
@@ -211,7 +212,7 @@ class MdfeClient(FiscalClient):
 
     def consulta_mdfe(self, chave: str) -> Optional[RetConsSitMdfe]:
         """Consulta a situação de um MDF-e pela chave de acesso."""
-        if not (isinstance(chave, str) and len(chave) == 44 and chave.isdigit()):
+        if not is_chave_acesso(chave):
             raise ValueError(f"Chave de acesso do MDFe inválida: {chave}")
 
         payload = ConsSitMdfe(
@@ -257,7 +258,7 @@ class MdfeClient(FiscalClient):
             raise ValueError("É necessário fornecer CNPJ ou CPF para a consulta.")
         if cnpj and cpf:
             raise ValueError("Forneça apenas CNPJ ou CPF, não ambos.")
-        if cnpj and not (isinstance(cnpj, str) and len(cnpj) == 14 and cnpj.isdigit()):
+        if cnpj and not is_cnpj(cnpj):
             raise ValueError(f"CNPJ inválido: {cnpj}")
         if cpf and not (isinstance(cpf, str) and len(cpf) == 11 and cpf.isdigit()):
             raise ValueError(f"CPF inválido: {cpf}")
@@ -375,7 +376,7 @@ class MdfeClient(FiscalClient):
     ) -> dict[str, Optional[str]]:
         """Determines the CNPJ/CPF of the event author."""
         if cnpj_cpf_autor:
-            if len(cnpj_cpf_autor) == 14 and cnpj_cpf_autor.isdigit():
+            if is_cnpj(cnpj_cpf_autor):
                 return {"CNPJ": cnpj_cpf_autor, "CPF": None}
             if len(cnpj_cpf_autor) == 11 and cnpj_cpf_autor.isdigit():
                 return {"CNPJ": None, "CPF": cnpj_cpf_autor}

@@ -33,6 +33,7 @@ from nfelib.nfe_evento_mde.bindings.v1_0.leiaute_conf_recebto_v1_00 import (
     Tevento,
     TretEnvEvento,
 )
+from nfelib.utils.identifiers import is_chave_acesso, is_cnpj
 
 _logger = logging.getLogger(__name__)
 
@@ -185,13 +186,13 @@ class MdeClient(FiscalClient):
 
         Helper method: builds Id, orgao, timestamps and the detEvento.
         """
-        if not (isinstance(chave, str) and len(chave) == 44 and chave.isdigit()):
+        if not is_chave_acesso(chave):
             raise ValueError(f"Chave de acesso inválida: {chave}")
         if not (1 <= int(nSeqEvento) <= 20):
             raise ValueError("Sequência do evento inválida (1-20).")
 
         doc_destinatario = {}
-        if len(cnpj_cpf) == 14 and cnpj_cpf.isdigit():
+        if is_cnpj(cnpj_cpf):
             doc_destinatario = {"CNPJ": cnpj_cpf, "CPF": None}
         elif len(cnpj_cpf) == 11 and cnpj_cpf.isdigit():
             doc_destinatario = {"CNPJ": None, "CPF": cnpj_cpf}

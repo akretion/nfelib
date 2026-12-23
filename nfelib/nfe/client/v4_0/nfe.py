@@ -110,6 +110,7 @@ from nfelib.nfe_evento_cce.bindings.v1_0.leiaute_cce_v1_00 import (
 from nfelib.nfe_evento_cce.bindings.v1_0.leiaute_cce_v1_00 import (
     Tevento as TeventoCCe,
 )
+from nfelib.utils.identifiers import is_chave_acesso, is_cnpj
 
 # --- Constants ---
 TIPO_EVENTO_CCE = "110110"
@@ -339,7 +340,7 @@ class NfeClient(FiscalClient):
 
     def consulta_documento(self, chave: str) -> Optional[RetConsSitNfe]:
         """Consulta a situação de uma NF-e pela chave de acesso."""
-        if not (isinstance(chave, str) and len(chave) == 44 and chave.isdigit()):
+        if not is_chave_acesso(chave):
             raise ValueError(f"Chave de acesso inválida: {chave}")
 
         payload = ConsSitNfe(
@@ -747,7 +748,7 @@ class NfeClient(FiscalClient):
         sequencia: str = "1",  # Default sequence
     ) -> TeventoCancel:
         """Monta o objeto Tevento para um evento de cancelamento."""
-        if not (isinstance(chave, str) and len(chave) == 44 and chave.isdigit()):
+        if not is_chave_acesso(chave):
             raise ValueError(f"Chave de acesso inválida: {chave}")
         if not (
             isinstance(protocolo_autorizacao, str)
@@ -769,7 +770,7 @@ class NfeClient(FiscalClient):
         # Determine CNPJ or CPF based on input or fallback to chave
         doc_emitente = None
         if cnpj_cpf:
-            if len(cnpj_cpf) == 14 and cnpj_cpf.isdigit():
+            if is_cnpj(cnpj_cpf):
                 doc_emitente = {"CNPJ": cnpj_cpf, "CPF": None}
             elif len(cnpj_cpf) == 11 and cnpj_cpf.isdigit():
                 doc_emitente = {"CNPJ": None, "CPF": cnpj_cpf}
@@ -814,7 +815,7 @@ class NfeClient(FiscalClient):
         data_hora_evento: Optional[str] = None,
     ) -> TeventoCCe:
         """Monta o objeto Tevento para um evento de Carta de Correção (CC-e)."""
-        if not (isinstance(chave, str) and len(chave) == 44 and chave.isdigit()):
+        if not is_chave_acesso(chave):
             raise ValueError(f"Chave de acesso inválida: {chave}")
         if not (15 <= len(justificativa) <= 1000):
             raise ValueError(
@@ -830,7 +831,7 @@ class NfeClient(FiscalClient):
         # Determine CNPJ or CPF
         doc_emitente = None
         if cnpj_cpf:
-            if len(cnpj_cpf) == 14 and cnpj_cpf.isdigit():
+            if is_cnpj(cnpj_cpf):
                 doc_emitente = {"CNPJ": cnpj_cpf, "CPF": None}
             elif len(cnpj_cpf) == 11 and cnpj_cpf.isdigit():
                 doc_emitente = {"CNPJ": None, "CPF": cnpj_cpf}
@@ -877,7 +878,7 @@ class NfeClient(FiscalClient):
         justificativa: str,
     ) -> InutNfe:
         """Monta o objeto InutNfe para um pedido de inutilização."""
-        if not (isinstance(cnpj, str) and len(cnpj) == 14 and cnpj.isdigit()):
+        if not is_cnpj(cnpj):
             raise ValueError(f"CNPJ inválido: {cnpj}")
         # Add validation for mod, serie, num_ini, num_fin if needed
         if not (15 <= len(justificativa) <= 255):

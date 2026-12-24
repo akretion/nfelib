@@ -37,16 +37,16 @@ OCA/l10n-brazil CI and every emitter of the live layout that upgraded.
 ## nfe (v4_0)
 
 - binding_dir: `nfe/bindings/v4_0`
-- version: `PL_010h`
-- package: `Pacote de Liberação 010h (zip PL_010h_v1.03)`
-- nota_tecnica: `NT 2026.005 v1.01, NT 2026.006 v1.00, NT 2026.008 v1.00`
-- published_at: `2026-11-12 (zip build date)`
+- version: `PL_010i`
+- package: `Pacote de Liberação 010i (zip PL_010i_v1.02)`
+- nota_tecnica: `NT 2025.002 v1.60, NT 2026.011 v1.00`
+- published_at: `2026-12-07 (zip build date 2026-12-06)`
 - production_live_from: `2026-12-14`
-- additive: `true`
+- additive: `false`
 - notes:
-  `NT 2026.005 v1.01 moved production from 16/11/2026 to 14/12/2026; homologation since 26/10/2026. Cumulative over PL_010g. Adds emit/tpRegimeIBSCBS, det/prod/cAtivSN and the gTribSN group (gIBSSN/gCBSSN) of the Simples Nacional, besides the PL_010g additions (vUnComLiq/vProdLiq, ICMSPrevistoPagtoAntecip, vProdLiqTot, gPgtoVinc), all optional. The only drops are the TRBSN simple type, which no element used, and gIBSCBSMono of TTribNFCe, a type the NF-e layout does not reference (it uses TTribNFe), so XML valid under PL_010f stays valid.`
+  `NT 2025.002 v1.60: schema in homologation until 07/12/2026 and in production on 14/12/2026, the same date as the PL_010h it is cumulative over; the validation rules of the new fields follow on 22/03/2027 and 26/04/2027. Everything is additive except competApur, now mandatory in gTransfCred: an NF-e carrying that group without it, valid under PL_010h, is rejected from now on. The other declarations are optional: emit/gIdentificacaoAdicional, emit/gContranotaPR, dest/cCIBObra, dest/gIdentificacaoAdicional, prod/nDPI, the identProd alternative of the specific product choice, det/gPagAntecipado (ide/gPagAntecipado is kept), DFeReferenciado/indRefPerda, gRedBC, indTransicao408, gEstornoCred/dPerda and xDecPag, besides the values 2 and 3 of indBemMovelUsado and 09 of tpNFDebito. det/DFeReferenciado now repeats up to 99 times, so its binding field becomes a list. Only the NFe folder of the zip is bundled: its Evento folder (the RTC events of NT 2026.011) has no binding package here.`
 - source_url:
-  `https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=YhWikFoTxUo=`
+  `https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?conteudo=DPdtd5rxWgs=`
 
 ## nfe_dist_dfe (v1_0)
 

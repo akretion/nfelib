@@ -6,7 +6,7 @@
            attributeFormDefault="unqualified"
            elementFormDefault="qualified">
   <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd"/>
-  <xs:include schemaLocation="tiposComplexos_v1.01.xsd"/>
+  <xs:include schemaLocation="tiposComplexos_v1.02.xsd"/>
   <!--TIPO COMPLEXO PARA EVENTO -->
   <xs:complexType name="TCEvento">
     <xs:sequence>
@@ -56,6 +56,11 @@
           <xs:documentation>Número sequencial do documento gerado por ambiente gerador de DFSe do município</xs:documentation>
         </xs:annotation>
       </xs:element>
+	  <xs:element name="emitRepres" type="TCEmitRepres" minOccurs="0">
+		<xs:annotation>
+			<xs:documentation>Grupo de informações do representante do emitente.</xs:documentation>
+		</xs:annotation>
+	  </xs:element>
       <xs:element name="pedRegEvento" type="TCPedRegEvt">
         <xs:annotation>
           <xs:documentation>Leiaute do pedido de registro do evento gerado pelo autor do evento</xs:documentation>

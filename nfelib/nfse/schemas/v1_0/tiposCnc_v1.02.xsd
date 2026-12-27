@@ -6,8 +6,8 @@
            attributeFormDefault="unqualified"
            elementFormDefault="qualified">
   <xs:import namespace="http://www.w3.org/2000/09/xmldsig#" schemaLocation="xmldsig-core-schema.xsd"/>
-  <xs:include schemaLocation="tiposComplexos_v1.01.xsd"/>
-  <xs:include schemaLocation="tiposSimples_v1.01.xsd"/>
+  <xs:include schemaLocation="tiposComplexos_v1.02.xsd"/>
+  <xs:include schemaLocation="tiposSimples_v1.02.xsd"/>
   <!--TIPO COMPLEXO PARA ENDEREÇO UPLOAD DE CONTRIBUINTES -->
   <xs:complexType name="TCEnderContribuinteCNC">
     <xs:sequence>

@@ -2,7 +2,9 @@
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
 import base64
+import gc
 import gzip
+from pathlib import Path
 from unittest import TestCase, mock
 
 from erpbrasil.assinatura import misc
@@ -46,6 +48,16 @@ class NfseClientTest(TestCase):
             client.base_url,
             "https://adn.producaorestrita.nfse.gov.br/contribuinte",
         )
+
+    def test_cert_files_removed_with_client(self):
+        client, _ = self._client()
+        paths = [Path(path) for path in client.session.cert]
+        self.assertTrue(all(path.exists() for path in paths))
+
+        del client
+        gc.collect()
+
+        self.assertFalse(any(path.exists() for path in paths))
 
     def test_envia_dps(self):
         client, mock_request = self._client()

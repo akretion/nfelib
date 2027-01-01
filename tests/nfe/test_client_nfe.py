@@ -378,6 +378,18 @@ class SoapTest(TestCase):
         self.assertEqual(res.tpAmb.value, "2")  # Check mock environment
         self.assertEqual(res.cUF.value, "42")  # Check mock UF
 
+    @mock.patch.object(DefaultTransport, "post")
+    def test_0_status_uf_server(self, mock_post):
+        """Only MA is served by the SVAN: PA moved to the SVRS in 2019."""
+        mock_post.return_value = response_status
+        for uf, host in (
+            ("15", "nfe-homologacao.svrs.rs.gov.br"),
+            ("21", "hom.sefazvirtual.fazenda.gov.br"),
+        ):
+            with self.subTest(uf=uf):
+                self._wrapped_client(uf=uf).status_servico()
+                self.assertIn(f"https://{host}/", mock_post.call_args.args[0])
+
     @only_if_valid_certificate
     def test_1_envia_documento(self):
         res_envio = self.client.envia_documento([self.signed_nfe_xml])
@@ -650,7 +662,7 @@ class SoapTest(TestCase):
     def _wrapped_client(self, **kwargs):
         return NfeClient(
             ambiente="2",
-            uf=self.test_uf,
+            uf=kwargs.pop("uf", self.test_uf),
             pkcs12_data=self.cert_data,
             pkcs12_password=self.cert_password,
             fake_certificate=self.fake_certificate,

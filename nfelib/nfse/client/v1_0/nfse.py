@@ -14,7 +14,9 @@ import base64
 import gzip
 import logging
 import tempfile
+import weakref
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any
 
 _logger = logging.getLogger(__name__)
@@ -91,6 +93,9 @@ class NfseClient:
             self._write_temp_file(key_pem),
         )
         self.session = requests.Session()
+        # requests reads these files on every new connection, so they have to
+        # live as long as the session, and no longer: one holds the private key.
+        weakref.finalize(self.session, self._remove_files, self._cert_files)
         self.session.cert = self._cert_files
         self.session.verify = True
         adapter = HTTPAdapter(max_retries=2)
@@ -138,6 +143,11 @@ class NfseClient:
         with tempfile.NamedTemporaryFile(delete=False) as tmp:
             tmp.write(content)
             return tmp.name
+
+    @staticmethod
+    def _remove_files(paths: tuple[str, ...]) -> None:
+        for path in paths:
+            Path(path).unlink(missing_ok=True)
 
     def _request(
         self,

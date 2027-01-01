@@ -154,37 +154,6 @@ _OWN_SERVER_UFS = {
     "50": "MS",  # Mato Grosso do Sul
     "51": "MT",  # Mato Grosso do Sul
     "26": "PE",  # Pernambuco
-    "41": "PR",  # Paraná <= Uses SVRS now based on the page
-    "43": "RS",  # Rio Grande do Sul
-    "35": "SP",  # São Paulo
-}
-
-_SVAN_NORMAL_UFS = {"21", "15"}  # MA, PA
-_SVRS_NORMAL_UFS = {  # Re-list SVRS UFs excluding MA, PA
-    "12",
-    "27",
-    "16",
-    "23",
-    "53",
-    "32",
-    "25",
-    "22",
-    "33",
-    "24",
-    "11",
-    "14",
-    "42",
-    "28",
-    "17",
-}  # AC, AL, AP, CE, DF, ES, PB, PI, RJ, RN, RO, RR, SC, SE, TO
-_OWN_SERVER_UFS = {  # Re-list Own Server UFs excluding CE
-    "13": "AM",  # Amazonas
-    "29": "BA",  # Bahia
-    "52": "GO",  # Goiás
-    "31": "MG",  # Minas Gerais
-    "50": "MS",  # Mato Grosso do Sul
-    "51": "MT",  # Mato Grosso do Sul
-    "26": "PE",  # Pernambuco
     "41": "PR",  # Paraná
     "43": "RS",  # Rio Grande do Sul
     "35": "SP",  # São Paulo
